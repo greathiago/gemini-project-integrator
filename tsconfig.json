@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+      "module": "commonjs", // Módulo padrão para Node.js/Extensões VSCode
+      "target": "ES2020", // Versão do JavaScript de saída (ajuste se necessário)
+      "outDir": "out",    // Pasta onde o JavaScript compilado será salvo
+      "lib": [
+        "ES2020"
+      ],
+      "sourceMap": true,  // Gera source maps para facilitar a depuração
+      "rootDir": "src",   // Pasta raiz dos arquivos TypeScript
+      "strict": true,     // Habilita verificações estritas do TypeScript (recomendado)
+      "esModuleInterop": true, // Permite interoperabilidade com módulos CommonJS
+      "skipLibCheck": true,    // Pula a verificação de tipos em arquivos de declaração
+      "forceConsistentCasingInFileNames": true // Garante consistência no nome dos arquivos
+    },
+    "exclude": [ // Pastas a serem excluídas da compilação
+      "node_modules",
+      ".vscode-test"
+    ]
+  }

@@ -1,0 +1,50 @@
+{
+  "name": "gemini-project-integrator",
+  "displayName": "Gemini Project Integrator",
+  "description": "Integrates Google Gemini AI deeply into VS Code projects",
+  "version": "1.0.0",
+  "author": "Greathiago",
+  "license": "ISC",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gemini-project-integrator.helloWorld",
+        "title": "Gemini Integrator: Hello World"
+      },
+      {
+        "command": "gemini-project-integrator.analyzeCurrentFile",
+        "title": "Gemini: Analisar Arquivo Atual"
+      },
+      {
+        "command": "gemini-project-integrator.startChat",
+        "title": "Gemini: Iniciar Chat"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "dotenv": "^16.4.7"
+  }
+}

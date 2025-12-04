@@ -1,0 +1,202 @@
+/* media/styles.css */
+body {
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-editor-foreground);
+  background-color: var(--vscode-editor-background);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Ocupa toda a altura da viewport */
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden; /* Impede scroll no body, scroll será no #messages */
+}
+
+#messages {
+  flex-grow: 1; /* Ocupa o espaço restante */
+  overflow-y: auto; /* Scroll vertical se necessário */
+  margin-bottom: 10px;
+  border: 1px solid var(--vscode-input-border, #3c3c3c);
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.message {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  word-wrap: break-word; /* Quebra palavras longas */
+  max-width: 90%; /* Evita que mensagens ocupem a largura toda */
+}
+
+.user-message {
+  background-color: var(--vscode-list-activeSelectionBackground, #094771);
+  color: var(--vscode-list-activeSelectionForeground, #ffffff);
+  text-align: right;
+  margin-left: auto; /* Alinha à direita */
+  margin-right: 0;
+}
+
+.ia-message {
+  background-color: var(
+    --vscode-list-hoverBackground,
+    #2a2d2e
+  ); /* Um pouco diferente do user */
+  margin-right: auto; /* Alinha à esquerda */
+  margin-left: 0;
+  white-space: pre-wrap; /* Preserva espaços e quebras de linha */
+}
+
+.ia-message.error {
+  /* Para mensagens de erro da IA */
+  background-color: var(--vscode-editorError-background, rgba(255, 0, 0, 0.2));
+  border-left: 3px solid var(--vscode-editorError-foreground, red);
+}
+
+.ia-message pre {
+  background-color: var(
+    --vscode-textBlockQuote-background,
+    rgba(127, 127, 127, 0.1)
+  );
+  border: 1px solid var(--vscode-textBlockQuote-border, rgba(0, 122, 204, 0.3));
+  padding: 10px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size);
+  border-radius: 3px;
+}
+
+.ia-message code:not(pre code) {
+  background-color: var(
+    --vscode-textCodeBlock-background,
+    rgba(160, 160, 160, 0.2)
+  );
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  font-family: var(--vscode-editor-font-family);
+}
+
+/* Wrapper para input e botão de mais opções */
+#input-controls-wrapper {
+  display: flex;
+  align-items: flex-end; /* Alinha itens na base (útil para textarea multiline) */
+  gap: 8px;
+  border-top: 1px solid var(--vscode-input-border, #3c3c3c);
+  padding-top: 10px;
+}
+
+#input-area {
+  display: flex;
+  flex-grow: 1; /* Input e Enviar ocupam o máximo de espaço */
+  align-items: flex-end;
+}
+
+#user-input {
+  flex-grow: 1;
+  margin-right: 8px;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+  padding: 8px;
+  border-radius: 3px;
+  font-family: var(--vscode-font-family);
+  resize: none; /* Impede redimensionamento manual do textarea */
+  min-height: 38px; /* Altura mínima para uma linha */
+  max-height: 120px; /* Altura máxima para evitar que cresça demais */
+  overflow-y: auto; /* Scroll se o texto for maior */
+}
+
+/* Botões gerais */
+button {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: 1px solid var(--vscode-button-border, transparent); /* Borda transparente se não definida */
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap; /* Evita quebra de linha no texto do botão */
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#send-button {
+  /* Estilos específicos se necessário */
+}
+
+/* Container para o botão Mais Opções e o Dropdown */
+#more-options-container {
+  position: relative; /* Necessário para posicionar o dropdown */
+  display: inline-block; /* Para que o container não ocupe a largura toda */
+}
+
+#more-options-button {
+  padding: 8px; /* Ajuste para o ícone */
+  font-size: 1.2em; /* Deixa o ícone um pouco maior */
+  line-height: 1; /* Remove espaçamento extra da linha */
+}
+
+/* Conteúdo do Dropdown (inicialmente oculto) */
+.options-dropdown-content {
+  display: none; /* Oculto por padrão, JS vai mostrar */
+  position: absolute;
+  bottom: 100%; /* Posiciona acima do botão Mais Opções */
+  right: 0; /* Alinha à direita do container */
+  background-color: var(--vscode-editorWidget-background, #252526);
+  min-width: 180px; /* Largura mínima */
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1; /* Garante que fique sobre outros elementos */
+  border: 1px solid var(--vscode-editorWidget-border, #454545);
+  border-radius: 4px;
+  padding: 5px 0; /* Espaçamento interno vertical */
+}
+
+/* Botões dentro do dropdown */
+.options-dropdown-content button {
+  color: var(--vscode-editorWidget-foreground, #cccccc);
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block; /* Faz com que cada botão ocupe a largura toda */
+  width: 100%;
+  text-align: left; /* Alinha texto à esquerda */
+  background-color: transparent; /* Remove fundo padrão do botão */
+  border: none; /* Remove borda padrão */
+  border-radius: 0; /* Remove borda arredondada padrão */
+}
+
+.options-dropdown-content button:hover:not(:disabled) {
+  background-color: var(--vscode-list-hoverBackground, #2a2d2e);
+}
+
+/* Estilo para o loading indicator (definido no HTML, mas pode refinar) */
+.loading-indicator {
+  display: flex; /* Já está no style inline, mas pode ser centralizado aqui */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  width: 100%;
+}
+.loading-indicator p {
+  margin-top: 10px;
+  font-style: italic;
+}
+.spinner {
+  /* Já está no style inline */
+}
+
+/* Classe para desabilitar interações enquanto carrega */
+body.is-loading #user-input,
+body.is-loading #send-button,
+body.is-loading #more-options-button,
+body.is-loading .options-dropdown-content button {
+  opacity: 0.6;
+  pointer-events: none; /* Impede cliques */
+}
